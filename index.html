@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV Rating Tool</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <p class="kicker">Recruiter Utility</p>
+        <h1>CV Rating Page</h1>
+        <p class="subtitle">
+          Quickly score a candidate CV based on key hiring criteria.
+        </p>
+      </section>
+
+      <section class="card">
+        <form id="rating-form">
+          <div class="field-grid">
+            <label>
+              Candidate Name
+              <input type="text" id="candidateName" placeholder="e.g. Alex Morgan" required />
+            </label>
+            <label>
+              Role Applied
+              <input type="text" id="role" placeholder="e.g. Frontend Developer" required />
+            </label>
+          </div>
+
+          <div class="slider-group">
+            <label>
+              Experience Relevance
+              <input type="range" id="experience" min="0" max="10" value="7" />
+              <span id="experienceValue">7</span>/10
+            </label>
+
+            <label>
+              Skills Match
+              <input type="range" id="skills" min="0" max="10" value="7" />
+              <span id="skillsValue">7</span>/10
+            </label>
+
+            <label>
+              Education Fit
+              <input type="range" id="education" min="0" max="10" value="7" />
+              <span id="educationValue">7</span>/10
+            </label>
+
+            <label>
+              Project Quality
+              <input type="range" id="projects" min="0" max="10" value="7" />
+              <span id="projectsValue">7</span>/10
+            </label>
+
+            <label>
+              Presentation & Clarity
+              <input type="range" id="clarity" min="0" max="10" value="7" />
+              <span id="clarityValue">7</span>/10
+            </label>
+          </div>
+
+          <label>
+            Notes
+            <textarea id="notes" rows="4" placeholder="Optional recruiter notes..."></textarea>
+          </label>
+
+          <button type="submit">Calculate CV Score</button>
+        </form>
+      </section>
+
+      <section id="result" class="result hidden" aria-live="polite">
+        <h2>Rating Result</h2>
+        <p><strong>Candidate:</strong> <span id="resultName"></span></p>
+        <p><strong>Role:</strong> <span id="resultRole"></span></p>
+        <p><strong>Final Score:</strong> <span id="resultScore"></span>/100</p>
+        <p><strong>Recommendation:</strong> <span id="resultRecommendation"></span></p>
+        <p><strong>Notes:</strong> <span id="resultNotes"></span></p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
