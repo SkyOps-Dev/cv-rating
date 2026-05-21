@@ -84,12 +84,16 @@ label {
 
 input[type="text"],
 textarea,
-input[type="range"] {
+input[type="range"],
+input[type="password"],
+input[type="file"] {
   width: 100%;
 }
 
 input[type="text"],
-textarea {
+textarea,
+input[type="password"],
+input[type="file"] {
   font: inherit;
   font-weight: 500;
   color: var(--text-main);
@@ -108,6 +112,28 @@ textarea {
   gap: 0.75rem;
 }
 
+.helper {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.status {
+  margin: 0;
+  border-radius: 10px;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--border);
+  background: #eef8ff;
+  color: #114266;
+  font-weight: 700;
+}
+
+.status.error {
+  border-color: #e7b8b8;
+  background: #fff2f2;
+  color: #7f1d1d;
+}
+
 button {
   border: 0;
   border-radius: 12px;
@@ -123,6 +149,12 @@ button {
 button:hover {
   transform: translateY(-1px);
   background: linear-gradient(135deg, var(--primary-dark), #338b6e);
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .result h2 {

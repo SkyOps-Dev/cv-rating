@@ -35,6 +35,18 @@
             </label>
           </div>
 
+          <label>
+            Upload CV
+            <input type="file" id="cvFile" accept=".txt,.md,.rtf,.json,.pdf,.doc,.docx" required />
+            <small class="helper">Best results with text-based CV files (TXT/MD/RTF).</small>
+          </label>
+
+          <label>
+            OpenAI API Key
+            <input type="password" id="apiKey" placeholder="sk-..." required />
+            <small class="helper">Used only in your browser request to generate AI scoring.</small>
+          </label>
+
           <div class="slider-group">
             <label>
               Experience Relevance
@@ -72,7 +84,9 @@
             <textarea id="notes" rows="4" placeholder="Optional recruiter notes..."></textarea>
           </label>
 
-          <button type="submit">Calculate CV Score</button>
+          <p id="formStatus" class="status hidden" aria-live="polite"></p>
+
+          <button type="submit" id="submitButton">Calculate CV Score with AI</button>
         </form>
       </section>
 
